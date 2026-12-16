@@ -1,13 +1,13 @@
 # Jenkins в Docker для демонстрации на лекции.
 # Запуск:  cd jenkins && docker compose up -d --build
-# Открыть: http://localhost:8080, войти: admin / admin
+# Открыть: http://localhost:8083, войти: admin / admin
 services:
   jenkins:
     build: .
     container_name: jenkins
     ports:
-      - "8080:8080"   # веб-интерфейс
-      - "50000:50000" # порт для агентов
+      - "127.0.0.1:8083:8080"   # веб-интерфейс
+      - "127.0.0.1:50000:50000" # порт для агентов
     volumes:
       - jenkins_home:/var/jenkins_home
     environment:
